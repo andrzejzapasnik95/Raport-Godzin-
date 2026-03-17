@@ -1,5 +1,5 @@
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#fafaf8;--bg2:#f2f1ec;--bg3:#e8e6df;
@@ -7,11 +7,10 @@
     --border:rgba(0,0,0,0.09);--border2:rgba(0,0,0,0.18);
     --green:#0a6647;--green-bg:#dff4ec;--green-text:#0a6647;--green-mid:#1d9e75;
     --amber:#9a5f0a;--amber-bg:#fef0d6;--amber-text:#9a5f0a;
-    --blue:#1450a3;--blue-bg:#e8f0fc;--blue-text:#1450a3;
-    --weekend:#0a6647;--weekend-bg:#dff4ec;
+    --blue:#1450a3;--weekend-line:#1d9e75;
     --radius:12px;--radius-sm:8px;--radius-xs:6px;
-    --font:'DM Sans',system-ui,sans-serif;
-    --font-mono:'DM Mono',monospace;
+    --font:'Space Grotesk',system-ui,sans-serif;
+    --font-mono:'Space Mono',monospace;
   }
   [data-theme="dark"]{
     --bg:#161614;--bg2:#1f1f1c;--bg3:#2a2a26;
@@ -19,94 +18,152 @@
     --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);
     --green:#4ecfa0;--green-bg:#0a2e1f;--green-text:#4ecfa0;--green-mid:#4ecfa0;
     --amber:#f0a030;--amber-bg:#2a1a00;--amber-text:#f0a030;
-    --blue:#6fa8f5;--blue-bg:#0a1e42;--blue-text:#6fa8f5;
-    --weekend:#4ecfa0;--weekend-bg:#0a2e1f;
+    --blue:#6fa8f5;--weekend-line:#4ecfa0;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  .app{padding:1.25rem 0 2rem;max-width:840px;font-family:var(--font);color:var(--text);background:transparent;}
-  .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem;flex-wrap:wrap;gap:12px;}
-  .header h1{font-size:22px;font-weight:600;letter-spacing:-0.3px;color:var(--text);}
+  .app{padding:1rem 0 2rem;max-width:840px;font-family:var(--font);color:var(--text);background:transparent;}
+
+  /* HEADER */
+  .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:10px;}
+  .header h1{font-size:20px;font-weight:700;letter-spacing:-0.5px;color:var(--text);}
   .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
   .nav-month{display:flex;align-items:center;gap:6px;}
-  .btn{background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius-sm);padding:7px 14px;cursor:pointer;font-size:13px;font-family:var(--font);font-weight:500;color:var(--text);transition:background 0.15s,transform 0.1s;}
+  .btn{background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius-sm);padding:7px 14px;cursor:pointer;font-size:13px;font-family:var(--font);font-weight:600;color:var(--text);transition:background 0.15s,transform 0.1s;}
   .btn:hover{background:var(--bg3);}
   .btn:active{transform:scale(0.97);}
   .btn.pdf{border-color:var(--amber);color:var(--amber);}
   .btn.pdf:hover{background:var(--amber-bg);}
-  .month-label{font-size:15px;font-weight:600;min-width:160px;text-align:center;color:var(--text);letter-spacing:-0.2px;}
-  .theme-toggle{background:var(--bg2);border:0.5px solid var(--border2);border-radius:20px;padding:6px 14px;cursor:pointer;font-size:13px;font-family:var(--font);font-weight:500;color:var(--text2);display:flex;align-items:center;gap:7px;transition:background 0.15s;}
+  .month-label{font-size:14px;font-weight:700;min-width:140px;text-align:center;color:var(--text);letter-spacing:-0.2px;}
+  .theme-toggle{background:var(--bg2);border:0.5px solid var(--border2);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:13px;font-family:var(--font);font-weight:500;color:var(--text2);display:flex;align-items:center;gap:6px;transition:background 0.15s;}
   .theme-toggle:hover{background:var(--bg3);}
-  .summary-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.5rem;}
-  .metric{background:var(--bg2);border-radius:var(--radius);padding:14px 16px;border:0.5px solid var(--border);position:relative;overflow:hidden;}
+
+  /* SUMMARY BAR — 4 kolumny na desktop, 2x2 na mobile */
+  .summary-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.25rem;}
+  .metric{background:var(--bg2);border-radius:var(--radius);padding:12px 14px;border:0.5px solid var(--border);position:relative;overflow:hidden;}
   .metric::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0;}
   .metric.blue::before{background:var(--blue);}
   .metric.green::before{background:var(--green-mid);}
   .metric.amber::before{background:var(--amber);}
-  .metric-label{font-size:11px;font-weight:500;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;}
-  .metric-value{font-size:24px;font-weight:600;font-family:var(--font-mono);letter-spacing:-0.5px;}
+  .metric-label{font-size:10px;font-weight:600;color:var(--text3);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.07em;}
+  .metric-value{font-size:22px;font-weight:700;font-family:var(--font-mono);letter-spacing:-0.5px;}
   .metric-value.green{color:var(--green);}
   .metric-value.amber{color:var(--amber);}
   .metric-value.blue{color:var(--blue);}
+
+  /* DAYS */
   .days-grid{display:grid;gap:5px;}
   .day-row{background:var(--bg);border:0.5px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color 0.2s,box-shadow 0.2s;}
   .day-row:hover{border-color:var(--border2);}
-  .day-row.weekend{border-left:3px solid var(--green-mid);}
+  .day-row.weekend{border-left:3px solid var(--weekend-line);}
   .day-row.has-entry{box-shadow:0 1px 6px rgba(0,0,0,0.06);}
   [data-theme="dark"] .day-row.has-entry{box-shadow:0 1px 6px rgba(0,0,0,0.3);}
-  .day-header{display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;user-select:none;transition:background 0.15s;}
+  .day-header{display:flex;align-items:center;gap:10px;padding:11px 12px;cursor:pointer;user-select:none;transition:background 0.15s;}
   .day-header:hover{background:var(--bg2);}
-  .day-name{font-size:12px;font-weight:500;color:var(--text3);width:28px;text-transform:uppercase;letter-spacing:0.04em;}
+  .day-name{font-size:11px;font-weight:700;color:var(--text3);width:26px;text-transform:uppercase;letter-spacing:0.07em;flex-shrink:0;}
   .day-row.weekend .day-name{color:var(--green);}
-  .day-num{font-size:15px;font-weight:600;width:24px;color:var(--text);font-family:var(--font-mono);}
-  .day-summary{flex:1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
-  .badge{font-size:12px;font-weight:500;padding:3px 10px;border-radius:20px;font-family:var(--font);}
+  .day-num{font-size:14px;font-weight:700;width:22px;color:var(--text);font-family:var(--font-mono);flex-shrink:0;}
+  .day-summary{flex:1;display:flex;gap:5px;flex-wrap:wrap;align-items:center;min-width:0;}
+  .badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;font-family:var(--font);white-space:nowrap;}
   .badge-work{background:var(--green-bg);color:var(--green-text);}
   .badge-hygiene{background:var(--amber-bg);color:var(--amber-text);}
-  .badge-empty{color:var(--text3);font-size:12px;font-style:italic;}
-  .day-toggle{font-size:11px;color:var(--text3);transition:transform 0.25s;}
+  .badge-empty{color:var(--text3);font-size:11px;font-style:italic;font-weight:400;}
+  .day-toggle{font-size:11px;color:var(--text3);transition:transform 0.25s;flex-shrink:0;}
   .day-toggle.open{transform:rotate(180deg);}
+
+  /* ANIMATED BODY */
   .day-body-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows 0.28s cubic-bezier(0.4,0,0.2,1);}
   .day-body-wrap.open{grid-template-rows:1fr;}
   .day-body-inner{overflow:hidden;}
-  .day-body{border-top:0.5px solid var(--border);padding:16px 14px;background:var(--bg2);}
-  .section-label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;margin-top:16px;}
+  .day-body{border-top:0.5px solid var(--border);padding:14px 12px;background:var(--bg2);}
+  .section-label{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;margin-top:14px;}
   .section-label:first-child{margin-top:0;}
-  .work-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-  .work-row label{font-size:13px;color:var(--text2);font-weight:500;min-width:72px;}
-  input[type=time],input[type=text],textarea{font-size:13px;font-family:var(--font);padding:7px 10px;border:0.5px solid var(--border2);border-radius:var(--radius-xs);background:var(--bg);color:var(--text);transition:border-color 0.15s,box-shadow 0.15s;}
-  input[type=time]:focus,input[type=text]:focus,textarea:focus{outline:none;border-color:var(--green-mid);box-shadow:0 0 0 2px rgba(29,158,117,0.15);}
-  input[type=time]{width:108px;font-family:var(--font-mono);}
-  .work-row input[type=text]{flex:1;min-width:140px;}
-  .work-hours-display{font-size:13px;font-weight:600;color:var(--green);font-family:var(--font-mono);}
+
+  /* WORK ROW — stacked na mobile */
+  .work-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .work-row label{font-size:13px;color:var(--text2);font-weight:500;min-width:68px;}
+  input[type=time],input[type=text]{font-size:13px;font-family:var(--font);padding:8px 10px;border:0.5px solid var(--border2);border-radius:var(--radius-xs);background:var(--bg);color:var(--text);transition:border-color 0.15s,box-shadow 0.15s;-webkit-appearance:none;}
+  input[type=time]:focus,input[type=text]:focus{outline:none;border-color:var(--green-mid);box-shadow:0 0 0 2px rgba(29,158,117,0.15);}
+  input[type=time]{width:110px;font-family:var(--font-mono);}
+  .work-row input[type=text]{flex:1;min-width:120px;}
+  .work-hours-display{font-size:13px;font-weight:700;color:var(--green);font-family:var(--font-mono);}
+
+  /* HYGIENE */
   .hygiene-list{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
-  .hygiene-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-  .hygiene-item input[type=time]{width:108px;}
-  .hygiene-item input[type=text]{flex:1;min-width:120px;}
-  .hygiene-duration{font-size:12px;color:var(--amber);font-weight:600;min-width:52px;font-family:var(--font-mono);}
-  .btn-add{background:none;border:1px dashed var(--border2);border-radius:var(--radius-xs);padding:7px 14px;font-size:12px;font-family:var(--font);font-weight:500;cursor:pointer;color:var(--text3);margin-top:10px;transition:background 0.15s,color 0.15s,border-color 0.15s;}
+  .hygiene-item{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .hygiene-item input[type=time]{width:110px;}
+  .hygiene-item input[type=text]{flex:1;min-width:100px;}
+  .hygiene-duration{font-size:12px;color:var(--amber);font-weight:700;min-width:48px;font-family:var(--font-mono);}
+  .btn-add{background:none;border:1px dashed var(--border2);border-radius:var(--radius-xs);padding:8px 14px;font-size:12px;font-family:var(--font);font-weight:600;cursor:pointer;color:var(--text3);margin-top:10px;width:100%;transition:background 0.15s,color 0.15s,border-color 0.15s;text-align:center;}
   .btn-add:hover{background:var(--bg3);color:var(--text2);border-color:var(--green-mid);}
-  .btn-remove{background:none;border:none;cursor:pointer;color:var(--text3);font-size:16px;padding:2px 6px;border-radius:4px;line-height:1;transition:color 0.15s,background 0.15s;}
+  .btn-remove{background:none;border:none;cursor:pointer;color:var(--text3);font-size:18px;padding:4px 6px;border-radius:4px;line-height:1;transition:color 0.15s,background 0.15s;flex-shrink:0;}
   .btn-remove:hover{color:#c0392b;background:#fdecea;}
-  textarea{width:100%;resize:vertical;min-height:50px;font-size:13px;}
   .sep{font-size:13px;color:var(--text3);font-weight:500;}
-  .monthly-summary{margin-top:28px;border-radius:var(--radius);overflow:hidden;border:0.5px solid var(--border);}
-  .ms-header{padding:16px 20px;background:linear-gradient(135deg,var(--green-bg) 0%,var(--bg2) 100%);border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:10px;}
-  .ms-header-icon{width:32px;height:32px;background:var(--green-bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;}
-  .ms-header h2{font-size:15px;font-weight:600;color:var(--green-text);letter-spacing:-0.2px;}
-  .ms-body{padding:20px;background:var(--bg);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
-  .ms-card{border-radius:var(--radius);padding:18px 20px;border:0.5px solid var(--border);position:relative;overflow:hidden;}
+
+  /* MONTHLY SUMMARY */
+  .monthly-summary{margin-top:24px;border-radius:var(--radius);overflow:hidden;border:0.5px solid var(--border);}
+  .ms-header{padding:14px 16px;background:linear-gradient(135deg,var(--green-bg) 0%,var(--bg2) 100%);border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:10px;}
+  .ms-header-icon{width:30px;height:30px;background:var(--green-bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+  .ms-header h2{font-size:13px;font-weight:700;color:var(--green-text);text-transform:uppercase;letter-spacing:0.06em;}
+  .ms-body{padding:16px;background:var(--bg);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .ms-card{border-radius:var(--radius);padding:16px;border:0.5px solid var(--border);}
   .ms-card.work{background:var(--green-bg);}
   .ms-card.total{background:var(--amber-bg);}
-  .ms-card-icon{font-size:22px;margin-bottom:10px;display:block;}
-  .ms-card-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;}
+  .ms-card-icon{font-size:18px;margin-bottom:8px;display:block;}
+  .ms-card-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
   .ms-card.work .ms-card-label{color:var(--green-text);}
   .ms-card.total .ms-card-label{color:var(--amber-text);}
-  .ms-card-value{font-size:32px;font-weight:600;font-family:var(--font-mono);letter-spacing:-1px;line-height:1;}
+  .ms-card-value{font-size:26px;font-weight:700;font-family:var(--font-mono);letter-spacing:-1px;line-height:1;}
   .ms-card.work .ms-card-value{color:var(--green);}
   .ms-card.total .ms-card-value{color:var(--amber);}
-  .ms-card-sub{font-size:12px;margin-top:6px;font-weight:500;}
-  .ms-card.work .ms-card-sub{color:var(--green-text);opacity:0.75;}
-  .ms-card.total .ms-card-sub{color:var(--amber-text);opacity:0.75;}
+  .ms-card-sub{font-size:11px;margin-top:6px;font-weight:500;}
+  .ms-card.work .ms-card-sub{color:var(--green-text);opacity:0.7;}
+  .ms-card.total .ms-card-sub{color:var(--amber-text);opacity:0.7;}
+
+  /* ===== MOBILE ===== */
+  @media(max-width:600px){
+    .app{padding:0.75rem 0 1.5rem;}
+    .header{gap:8px;margin-bottom:1rem;}
+    .header h1{font-size:18px;}
+    .controls{width:100%;justify-content:space-between;}
+    .theme-toggle span:last-child{display:none;} /* ukryj etykiete, zostaw tylko ikone */
+    .theme-toggle{padding:6px 10px;}
+    .nav-month{flex:1;justify-content:center;}
+    .month-label{min-width:110px;font-size:13px;}
+    .btn{padding:7px 10px;font-size:12px;}
+
+    /* summary 2x2 */
+    .summary-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+    .metric-value{font-size:19px;}
+    .metric{padding:10px 12px;}
+
+    /* day row kompaktowy */
+    .day-header{padding:10px 10px;}
+    .badge{font-size:10px;padding:2px 7px;}
+    .day-num{font-size:13px;}
+
+    /* body — pelna szerokosc dla inputow */
+    .day-body{padding:12px 10px;}
+    .work-row{gap:6px;}
+    .work-row label{min-width:auto;font-size:12px;}
+    input[type=time]{width:100px;font-size:12px;padding:7px 8px;}
+    input[type=text]{font-size:12px;padding:7px 8px;}
+    .work-hours-display{font-size:12px;width:100%;}
+    .hygiene-item{gap:5px;}
+    .hygiene-item input[type=time]{width:100px;}
+    .hygiene-duration{font-size:11px;min-width:44px;}
+
+    /* podsumowanie — 1 kolumna na bardzo małych */
+    .ms-body{grid-template-columns:1fr;gap:10px;padding:12px;}
+    .ms-card-value{font-size:22px;}
+    .ms-header{padding:12px 14px;}
+  }
+
+  @media(max-width:380px){
+    .summary-bar{grid-template-columns:1fr 1fr;}
+    .metric-value{font-size:17px;}
+    .header h1{font-size:16px;}
+    input[type=time]{width:90px;}
+  }
 </style>
 
 <div class="app" id="app">
@@ -122,14 +179,14 @@
         <span class="month-label" id="month-label"></span>
         <button class="btn" onclick="changeMonth(1)">&#8594;</button>
       </div>
-      <button class="btn pdf" onclick="exportPDF()">Eksport PDF</button>
+      <button class="btn pdf" onclick="exportPDF()">PDF</button>
     </div>
   </div>
 
   <div class="summary-bar">
-    <div class="metric blue"><div class="metric-label">Dni przepracowane</div><div class="metric-value blue" id="sum-days">0</div></div>
+    <div class="metric blue"><div class="metric-label">Dni pracy</div><div class="metric-value blue" id="sum-days">0</div></div>
     <div class="metric green"><div class="metric-label">Godziny pracy</div><div class="metric-value green" id="sum-work">—</div></div>
-    <div class="metric amber"><div class="metric-label">Wizyty prywatne</div><div class="metric-value amber" id="sum-hyg">0</div></div>
+    <div class="metric amber"><div class="metric-label">Wizyty</div><div class="metric-value amber" id="sum-hyg">0</div></div>
     <div class="metric amber"><div class="metric-label">Czas wizyt</div><div class="metric-value amber" id="sum-hyg-time">—</div></div>
   </div>
 
@@ -152,16 +209,16 @@ const DAYS=['Nd','Pn','Wt','Sr','Cz','Pt','Sb'];
 let state={},currentYear,currentMonth,isDark=false;
 
 function key(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;}
-function load(){try{const s=localStorage.getItem('tr10');if(s)state=JSON.parse(s);const t=localStorage.getItem('tr10theme');if(t==='dark'){isDark=true;applyTheme();}}catch(e){}}
-function save(){try{localStorage.setItem('tr10',JSON.stringify(state));}catch(e){}}
+function load(){try{const s=localStorage.getItem('tr13');if(s)state=JSON.parse(s);const t=localStorage.getItem('tr13theme');if(t==='dark'){isDark=true;applyTheme();}}catch(e){}}
+function save(){try{localStorage.setItem('tr13',JSON.stringify(state));}catch(e){}}
 function timeToMin(t){if(!t)return null;const[h,m]=t.split(':').map(Number);return h*60+m;}
 function minToStr(m){if(m==null||isNaN(m)||m<0)return '—';return `${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}min`;}
 function diffMin(a,b){const x=timeToMin(a),y=timeToMin(b);if(x==null||y==null)return 0;return Math.max(0,y-x);}
-function getDayData(k){if(!state[k])state[k]={workStart:'',workEnd:'',note:'',hygienes:[]};return state[k];}
+function getDayData(k){if(!state[k])state[k]={workStart:'',workEnd:'',hygienes:[]};return state[k];}
 function calcWork(d){return Math.max(0,diffMin(d.workStart,d.workEnd)-(d.hygienes||[]).reduce((s,h)=>s+diffMin(h.from,h.to),0));}
 function daysInMonth(y,m){return new Date(y,m+1,0).getDate();}
 
-function toggleTheme(){isDark=!isDark;applyTheme();try{localStorage.setItem('tr10theme',isDark?'dark':'light');}catch(e){}}
+function toggleTheme(){isDark=!isDark;applyTheme();try{localStorage.setItem('tr13theme',isDark?'dark':'light');}catch(e){}}
 function applyTheme(){
   document.getElementById('app').setAttribute('data-theme',isDark?'dark':'');
   document.getElementById('theme-icon').textContent=isDark?'☀️':'🌙';
@@ -169,15 +226,12 @@ function applyTheme(){
 }
 
 function buildSummary(d){
-  const wm=calcWork(d);
-  const hc=(d.hygienes||[]).length;
+  const wm=calcWork(d);const hc=(d.hygienes||[]).length;
   const hm=(d.hygienes||[]).reduce((s,h)=>s+diffMin(h.from,h.to),0);
   let html='';
-  if(d.workStart||d.workEnd) html+=`<span class="badge badge-work">${d.workStart||'?'} – ${d.workEnd||'?'} &nbsp;${minToStr(wm)}</span>`;
-  if(hc>0){
-    const times=(d.hygienes||[]).filter(h=>h.from||h.to).map(h=>`${h.from||'?'}–${h.to||'?'}`).join(', ');
-    html+=`<span class="badge badge-hygiene">${times?times+' · ':''}${minToStr(hm)}</span>`;
-  }
+  if(d.workStart||d.workEnd) html+=`<span class="badge badge-work">${d.workStart||'?'}–${d.workEnd||'?'} ${minToStr(wm)}</span>`;
+  if(hc>0){const times=(d.hygienes||[]).filter(h=>h.from||h.to).map(h=>`${h.from||'?'}–${h.to||'?'}`).join(', ');
+    html+=`<span class="badge badge-hygiene">${times?times+' · ':''}${minToStr(hm)}</span>`;}
   if(!html) html=`<span class="badge-empty">brak wpisu</span>`;
   return html;
 }
@@ -189,14 +243,13 @@ function buildHygieneItems(k,hygienes){
       <span class="sep">–</span>
       <input type="time" value="${h.to||''}" onchange="updH('${k}',${i},'to',this.value)"/>
       <span class="hygiene-duration">${diffMin(h.from,h.to)>0?minToStr(diffMin(h.from,h.to)):''}</span>
-      <input type="text" value="${h.label||''}" placeholder="opis pacjenta (opcjonalnie)" onchange="updH('${k}',${i},'label',this.value)"/>
+      <input type="text" value="${h.label||''}" placeholder="opis pacjenta" onchange="updH('${k}',${i},'label',this.value)"/>
       <button class="btn-remove" onclick="remH('${k}',${i})">×</button>
     </div>`).join('');
 }
 
 function renderDay(k,day,dow){
-  const d=getDayData(k);
-  const isWe=dow===0||dow===6;
+  const d=getDayData(k);const isWe=dow===0||dow===6;
   const hasEntry=!!(d.workStart||d.workEnd||(d.hygienes&&d.hygienes.length));
   return `<div class="day-row${isWe?' weekend':''}${hasEntry?' has-entry':''}" id="row-${k}">
     <div class="day-header" onclick="toggleDay('${k}')">
@@ -220,8 +273,6 @@ function renderDay(k,day,dow){
           <div class="section-label">Wizyty prywatne</div>
           <div class="hygiene-list" id="hl-${k}">${buildHygieneItems(k,d.hygienes)}</div>
           <button class="btn-add" onclick="addH('${k}')">+ dodaj wizyte prywatna</button>
-          <div class="section-label">Notatki</div>
-          <textarea placeholder="Opcjonalne notatki..." onchange="updW('${k}','note',this.value)">${d.note||''}</textarea>
         </div>
       </div>
     </div>
@@ -230,12 +281,10 @@ function renderDay(k,day,dow){
 
 let openDays=new Set();
 function toggleDay(k){
-  const wrap=document.getElementById('wrap-'+k);
-  const tog=document.getElementById('tog-'+k);
+  const wrap=document.getElementById('wrap-'+k),tog=document.getElementById('tog-'+k);
   if(openDays.has(k)){openDays.delete(k);wrap.classList.remove('open');tog.classList.remove('open');}
   else{openDays.add(k);wrap.classList.add('open');tog.classList.add('open');}
 }
-
 function updW(k,f,v){getDayData(k)[f]=v;save();updateAll();refreshRowMeta(k);}
 function updH(k,i,f,v){getDayData(k).hygienes[i][f]=v;save();updateAll();refreshRowMeta(k);}
 function addH(k){getDayData(k).hygienes.push({from:'',to:'',label:''});save();reBody(k);updateAll();}
@@ -246,9 +295,8 @@ function refreshRowMeta(k){
   const el=document.getElementById('sum-'+k);if(el)el.innerHTML=buildSummary(d);
   const wh=document.getElementById('wh-'+k);if(wh)wh.textContent=wm>0?minToStr(wm):'';
   const row=document.getElementById('row-'+k);
-  if(row){const hasEntry=!!(d.workStart||d.workEnd||(d.hygienes&&d.hygienes.length));row.classList.toggle('has-entry',hasEntry);}
+  if(row){const he=!!(d.workStart||d.workEnd||(d.hygienes&&d.hygienes.length));row.classList.toggle('has-entry',he);}
 }
-
 function reBody(k){
   const el=document.getElementById('body-'+k);if(!el)return;
   const d=getDayData(k);const wm=calcWork(d);
@@ -264,9 +312,7 @@ function reBody(k){
     </div>
     <div class="section-label">Wizyty prywatne</div>
     <div class="hygiene-list" id="hl-${k}">${buildHygieneItems(k,d.hygienes)}</div>
-    <button class="btn-add" onclick="addH('${k}')">+ dodaj wizyte prywatna</button>
-    <div class="section-label">Notatki</div>
-    <textarea placeholder="Opcjonalne notatki..." onchange="updW('${k}','note',this.value)">${d.note||''}</textarea>`;
+    <button class="btn-add" onclick="addH('${k}')">+ dodaj wizyte prywatna</button>`;
 }
 
 function calcMonthStats(){
@@ -289,22 +335,21 @@ function updateAll(){
   document.getElementById('sum-hyg').textContent=s.hygCount;
   document.getElementById('sum-hyg-time').textContent=minToStr(s.totalHyg);
   document.getElementById('ms-title').textContent='Podsumowanie — '+MONTHS[currentMonth]+' '+currentYear;
-  const totalH=Math.floor(s.totalWork/60),totalM=s.totalWork%60;
-  const totalAll=s.totalWork+s.totalHyg;
-  const totalAllH=Math.floor(totalAll/60),totalAllM=totalAll%60;
-  const hygH=Math.floor(s.totalHyg/60),hygM=s.totalHyg%60;
+  const tH=Math.floor(s.totalWork/60),tM=s.totalWork%60;
+  const ta=s.totalWork+s.totalHyg,taH=Math.floor(ta/60),taM=ta%60;
+  const hH=Math.floor(s.totalHyg/60),hM=s.totalHyg%60;
   document.getElementById('ms-body').innerHTML=`
     <div class="ms-card work">
       <span class="ms-card-icon">⏱</span>
       <div class="ms-card-label">Laczny czas pracy</div>
-      <div class="ms-card-value">${totalH}h ${String(totalM).padStart(2,'0')}min</div>
+      <div class="ms-card-value">${tH}h ${String(tM).padStart(2,'0')}min</div>
       <div class="ms-card-sub">z ${s.daysWorked} dni przepracowanych</div>
     </div>
     <div class="ms-card total">
       <span class="ms-card-icon">📋</span>
       <div class="ms-card-label">Praca + wizyty lacznie</div>
-      <div class="ms-card-value">${totalAllH}h ${String(totalAllM).padStart(2,'0')}min</div>
-      <div class="ms-card-sub">w tym ${hygH}h ${String(hygM).padStart(2,'0')}min wizyt</div>
+      <div class="ms-card-value">${taH}h ${String(taM).padStart(2,'0')}min</div>
+      <div class="ms-card-sub">w tym ${hH}h ${String(hM).padStart(2,'0')}min wizyt</div>
     </div>`;
 }
 
@@ -312,19 +357,11 @@ function renderMonth(){
   document.getElementById('month-label').textContent=MONTHS[currentMonth]+' '+currentYear;
   const days=daysInMonth(currentYear,currentMonth);
   let html='';
-  for(let d=1;d<=days;d++){
-    const k=key(currentYear,currentMonth,d);
-    const dow=new Date(currentYear,currentMonth,d).getDay();
-    html+=renderDay(k,d,dow);
-  }
+  for(let d=1;d<=days;d++){const k=key(currentYear,currentMonth,d);const dow=new Date(currentYear,currentMonth,d).getDay();html+=renderDay(k,d,dow);}
   document.getElementById('days-grid').innerHTML=html;
-  openDays.forEach(k=>{
-    const wrap=document.getElementById('wrap-'+k);const tog=document.getElementById('tog-'+k);
-    if(wrap)wrap.classList.add('open');if(tog)tog.classList.add('open');
-  });
+  openDays.forEach(k=>{const w=document.getElementById('wrap-'+k),t=document.getElementById('tog-'+k);if(w)w.classList.add('open');if(t)t.classList.add('open');});
   updateAll();
 }
-
 function changeMonth(dir){
   currentMonth+=dir;
   if(currentMonth>11){currentMonth=0;currentYear++;}
@@ -335,42 +372,35 @@ function changeMonth(dir){
 function exportPDF(){
   const{jsPDF}=window.jspdf;if(!jsPDF){alert('Biblioteka PDF jeszcze sie laduje.');return;}
   const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
-  const mn=MONTHS[currentMonth]+' '+currentYear;
-  const s=calcMonthStats();const days=daysInMonth(currentYear,currentMonth);
+  const mn=MONTHS[currentMonth]+' '+currentYear;const s=calcMonthStats();const days=daysInMonth(currentYear,currentMonth);
   doc.setFillColor(223,244,236);doc.rect(0,0,210,42,'F');
   doc.setFontSize(22);doc.setFont('helvetica','bold');doc.setTextColor(10,102,71);doc.text('Raport czasu pracy',14,17);
   doc.setFontSize(13);doc.setFont('helvetica','normal');doc.setTextColor(80,80,80);doc.text(mn,14,27);
   doc.setFontSize(9);doc.setTextColor(140,140,140);doc.text('Wygenerowano: '+new Date().toLocaleDateString('pl-PL'),14,36);
   const sy=50,bw=43,bh=19,g=3;
   [{l:'Dni przepracowane',v:String(s.daysWorked),c:[20,80,163]},{l:'Czas pracy',v:minToStr(s.totalWork),c:[10,102,71]},{l:'Wizyty prywatne',v:String(s.hygCount),c:[154,95,10]},{l:'Czas wizyt',v:minToStr(s.totalHyg),c:[154,95,10]}]
-  .forEach((item,i)=>{
-    const x=14+i*(bw+g);doc.setFillColor(248,248,245);doc.roundedRect(x,sy,bw,bh,2,2,'F');
+  .forEach((item,i)=>{const x=14+i*(bw+g);doc.setFillColor(248,248,245);doc.roundedRect(x,sy,bw,bh,2,2,'F');
     doc.setFontSize(7.5);doc.setFont('helvetica','normal');doc.setTextColor(130,130,120);doc.text(item.l,x+3,sy+6.5);
-    doc.setFontSize(12);doc.setFont('helvetica','bold');doc.setTextColor(...item.c);doc.text(item.v,x+3,sy+14.5);
-  });
+    doc.setFontSize(12);doc.setFont('helvetica','bold');doc.setTextColor(...item.c);doc.text(item.v,x+3,sy+14.5);});
   const tb=[];
-  for(let d=1;d<=days;d++){
-    const k=key(currentYear,currentMonth,d);const dd=state[k]||{};
+  for(let d=1;d<=days;d++){const k=key(currentYear,currentMonth,d);const dd=state[k]||{};
     const dow=new Date(currentYear,currentMonth,d).getDay();const isWe=dow===0||dow===6;
     const wm=calcWork(dd);const hm=(dd.hygienes||[]).reduce((sv,h)=>sv+diffMin(h.from,h.to),0);
     const hd=(dd.hygienes||[]).map(h=>{let sv='';if(h.from&&h.to)sv=`${h.from}-${h.to}`;if(h.label)sv+=(sv?' ':'')+h.label;return sv;}).filter(Boolean).join('\n');
-    tb.push({isWe,row:[`${d} ${DAYS[dow]}`,dd.workStart||'',dd.workEnd||'',wm>0?`${Math.floor(wm/60)}h ${wm%60}m`:'',hd,hm>0?`${Math.floor(hm/60)}h ${hm%60}m`:'',dd.note||'']});
-  }
-  doc.autoTable({startY:sy+bh+8,head:[['Dzien','Przyjscie','Wyjscie','Czas pracy','Wizyty','Czas wizyt','Notatki']],body:tb.map(r=>r.row),theme:'grid',
+    tb.push({isWe,row:[`${d} ${DAYS[dow]}`,dd.workStart||'',dd.workEnd||'',wm>0?`${Math.floor(wm/60)}h ${wm%60}m`:'',hd,hm>0?`${Math.floor(hm/60)}h ${hm%60}m`:'']});}
+  doc.autoTable({startY:sy+bh+8,head:[['Dzien','Przyjscie','Wyjscie','Czas pracy','Wizyty prywatne','Czas wizyt']],body:tb.map(r=>r.row),theme:'grid',
     styles:{fontSize:8,cellPadding:2.5,font:'helvetica',textColor:[30,30,30],lineColor:[215,215,205],lineWidth:0.2},
     headStyles:{fillColor:[10,102,71],textColor:[255,255,255],fontStyle:'bold',fontSize:8},
-    columnStyles:{0:{cellWidth:18},1:{cellWidth:18},2:{cellWidth:18},3:{cellWidth:22},4:{cellWidth:50},5:{cellWidth:20},6:{cellWidth:40}},
+    columnStyles:{0:{cellWidth:20},1:{cellWidth:22},2:{cellWidth:22},3:{cellWidth:28},4:{cellWidth:60},5:{cellWidth:28}},
     didParseCell:(data)=>{if(data.section==='body'&&tb[data.row.index]?.isWe){data.cell.styles.fillColor=[223,244,236];data.cell.styles.textColor=[10,102,71];}},
-    willDrawPage:(data)=>{doc.setFontSize(8);doc.setTextColor(180,180,170);doc.text(mn,14,doc.internal.pageSize.height-8);doc.text(`Strona ${data.pageNumber}`,196,doc.internal.pageSize.height-8,{align:'right'});}
-  });
+    willDrawPage:(data)=>{doc.setFontSize(8);doc.setTextColor(180,180,170);doc.text(mn,14,doc.internal.pageSize.height-8);doc.text(`Strona ${data.pageNumber}`,196,doc.internal.pageSize.height-8,{align:'right'});}});
   const fy=doc.lastAutoTable.finalY+10;
   doc.setFillColor(223,244,236);doc.rect(14,fy,182,9,'F');
   doc.setFontSize(11);doc.setFont('helvetica','bold');doc.setTextColor(10,102,71);doc.text('Podsumowanie miesiaca',17,fy+6);
-  const totalAll=s.totalWork+s.totalHyg;
-  doc.autoTable({startY:fy+11,body:[['Laczny czas pracy',minToStr(s.totalWork)],['Czas wizyt prywatnych',minToStr(s.totalHyg)],['Laczny czas (praca + wizyty)',minToStr(totalAll)]],theme:'grid',
+  const ta=s.totalWork+s.totalHyg;
+  doc.autoTable({startY:fy+11,body:[['Laczny czas pracy',minToStr(s.totalWork)],['Czas wizyt prywatnych',minToStr(s.totalHyg)],['Laczny czas (praca + wizyty)',minToStr(ta)]],theme:'grid',
     styles:{fontSize:9,cellPadding:3,font:'helvetica',textColor:[40,40,40],lineColor:[215,215,205],lineWidth:0.2},
-    columnStyles:{0:{cellWidth:100,textColor:[100,100,90]},1:{cellWidth:82,fontStyle:'bold',textColor:[10,102,71]}},
-  });
+    columnStyles:{0:{cellWidth:100,textColor:[100,100,90]},1:{cellWidth:82,fontStyle:'bold',textColor:[10,102,71]}},});
   doc.save(`raport_${currentYear}_${String(currentMonth+1).padStart(2,'0')}.pdf`);
 }
 
